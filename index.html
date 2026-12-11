@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gather — Connect, Share & 20s Flash</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- AUTH & ANIMATED BENEFITS SCREEN -->
+  <div id="authView" class="auth-wrapper">
+    <div class="auth-container">
+      <!-- Animated Benefits Showcase -->
+      <section class="benefits-panel" aria-label="Gather Features">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="benefits-content">
+          <div class="brand-header">
+            <span class="brand-logo-lg">Gather</span>
+            <span class="brand-pill pulse-badge">Live Social</span>
+          </div>
+          <h1 class="hero-headline">Your circle, unfiltered and in real time.</h1>
+          <p class="hero-sub">
+            Built for genuine friendships, punchy 20-second Flash stories, and instant group spaces.
+          </p>
+
+          <div class="benefit-cards">
+            <div class="benefit-card float-1">
+              <div class="benefit-icon">⚡</div>
+              <div>
+                <h3>20s Flash Clips</h3>
+                <p>Share snappy vertical moments capped at 20 seconds—zero fluff, pure energy.</p>
+              </div>
+            </div>
+
+            <div class="benefit-card float-2">
+              <div class="benefit-icon">💬</div>
+              <div>
+                <h3>Private DMs & Groups</h3>
+                <p>Message friends 1-on-1 or spin up custom group rooms in one click.</p>
+              </div>
+            </div>
+
+            <div class="benefit-card float-3">
+              <div class="benefit-icon">🪪</div>
+              <div>
+                <h3>Segmented Identity</h3>
+                <p>Express yourself with custom avatars, interests, location, and bio cards.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Auth Form Card -->
+      <section class="auth-card">
+        <div class="mobile-brand-header">
+          <span class="brand-logo">Gather</span>
+          <span class="brand-pill">20s Flash</span>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" id="tabSignup" class="auth-tab active">Create Account</button>
+          <button type="button" id="tabLogin" class="auth-tab">Log In</button>
+        </div>
+
+        <!-- Signup Form (Default first view to highlight benefits) -->
+        <form id="signupForm" class="auth-form">
+          <label class="field">
+            <span>Display Name</span>
+            <input type="text" id="signupName" placeholder="Alex Rivera" maxlength="40" required />
+          </label>
+          <label class="field">
+            <span>Username (@handle)</span>
+            <input type="text" id="signupHandle" placeholder="alexrivera" maxlength="20" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="signupEmail" placeholder="alex@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password (min. 6 chars)</span>
+            <input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" required />
+          </label>
+          <p id="signupError" class="form-error" aria-live="polite"></p>
+          <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-full">
+            Join Gather Free
+          </button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form hidden">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+          </label>
+          <p id="loginError" class="form-error" aria-live="polite"></p>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">
+            Enter Gather
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="appView" class="app-shell hidden">
+    <!-- Left Navigation Rail -->
+    <aside class="left-rail">
+      <div class="rail-top">
+        <div class="brand-lockup">
+          <span class="brand-logo">Gather</span>
+          <span class="brand-tag">Flash 20s</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary Navigation">
+          <button type="button" class="nav-item active" data-tab="feed">
+            <span class="nav-icon">⌂</span>
+            <span>Home Feed</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="flash">
+            <span class="nav-icon">▶</span>
+            <span>Flash (20s)</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="messages">
+            <span class="nav-icon">✉</span>
+            <span>Messages</span>
+            <span id="chatCountBadge" class="badge">0</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="friends">
+            <span class="nav-icon">◎</span>
+            <span>Friends</span>
+            <span id="friendCountBadge" class="badge">0</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="saved">
+            <span class="nav-icon">★</span>
+            <span>Saved</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="profile">
+            <span class="nav-icon">◉</span>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <button type="button" id="openComposerBtn" class="btn btn-primary btn-full composer-cta">
+          + Create Post
+        </button>
+      </div>
+
+      <div class="rail-bottom">
+        <div id="currentUserMini" class="user-mini"></div>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Log out</button>
+      </div>
+    </aside>
+
+    <!-- Center Column -->
+    <main class="center-column">
+      <header class="sticky-header">
+        <div class="header-title-group">
+          <span class="feed-brand-mark">Gather</span>
+          <span class="header-divider">/</span>
+          <h1 id="pageTitle">Home Feed</h1>
+        </div>
+
+        <div id="feedFilterBar" class="segmented-bar">
+          <button type="button" class="seg-btn active" data-filter="all">All</button>
+          <button type="button" class="seg-btn" data-filter="friends">Friends</button>
+          <button type="button" class="seg-btn" data-filter="flash">Flash</button>
+        </div>
+      </header>
+
+      <!-- Inline Composer -->
+      <section id="inlineComposer" class="composer-card">
+        <div class="composer-row">
+          <div id="composerAvatar" class="avatar">G</div>
+          <div class="composer-body">
+            <textarea
+              id="postTextInput"
+              rows="2"
+              maxlength="280"
+              placeholder="Share an update on Gather or drop a 20s Flash video..."
+            ></textarea>
+
+            <div class="composer-media-controls">
+              <label class="file-pill">
+                <span>🖼 Photo</span>
+                <input type="file" id="photoInput" accept="image/*" hidden />
+              </label>
+
+              <label class="file-pill flash-pill">
+                <span>⚡ Flash (≤ 20s)</span>
+                <input type="file" id="flashVideoInput" accept="video/*" hidden />
+              </label>
+
+              <span id="charCounter" class="char-counter">280</span>
+            </div>
+
+            <p id="composerError" class="form-error" aria-live="polite"></p>
+            <div id="mediaPreview" class="media-preview hidden"></div>
+
+            <div class="composer-footer">
+              <select id="postVisibility" class="select-input" aria-label="Post audience">
+                <option value="public">Everyone</option>
+                <option value="friends">Friends only</option>
+              </select>
+              <button type="button" id="publishPostBtn" class="btn btn-primary">Post</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic Views -->
+      <section id="feedContainer" class="stream-list"></section>
+      <section id="flashContainer" class="flash-grid hidden"></section>
+      <section id="messagesContainer" class="messages-view hidden"></section>
+      <section id="friendsContainer" class="friends-view hidden"></section>
+      <section id="savedContainer" class="stream-list hidden"></section>
+      <section id="profileContainer" class="profile-view hidden"></section>
+    </main>
+
+    <!-- Right Discovery Sidebar -->
+    <aside class="right-rail">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search Gather posts, people..." />
+      </div>
+
+      <div class="side-card">
+        <h2>People on Gather</h2>
+        <p class="side-hint">Connect with friends to unlock private posts and DMs.</p>
+        <div id="suggestedFriendsList" class="people-list"></div>
+      </div>
+
+      <div class="side-card">
+        <h2>Community Space</h2>
+        <ul class="rules-list">
+          <li><strong>20s Flash:</strong> Videos auto-validate at 20 seconds max.</li>
+          <li><strong>Cloud Sync:</strong> Photos & clips stored securely in Firebase.</li>
+          <li><strong>Groups & DMs:</strong> Start private or group chats anytime.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Create Group Modal -->
+  <div id="groupModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Create a Group Chat</h2>
+        <button type="button" id="closeGroupModalBtn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <form id="createGroupForm" class="auth-form">
+        <label class="field">
+          <span>Group Name</span>
+          <input type="text" id="groupNameInput" placeholder="Weekend Crew, Design Club..." maxlength="40" required />
+        </label>
+        <div class="field">
+          <span>Select Friends</span>
+          <div id="groupMembersChecklist" class="checklist-box"></div>
+        </div>
+        <p id="groupModalError" class="form-error"></p>
+        <button type="submit" class="btn btn-primary btn-full">Create Group</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn active" data-tab="feed">Feed</button>
+    <button type="button" class="mobile-nav-btn" data-tab="flash">Flash</button>
+    <button type="button" class="mobile-nav-btn" data-tab="messages">Chat</button>
+    <button type="button" class="mobile-nav-btn" data-tab="friends">Friends</button>
+    <button type="button" class="mobile-nav-btn" data-tab="profile">Profile</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
